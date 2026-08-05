@@ -27,7 +27,6 @@ During the development of this challenge, the following features and fixes were 
 - Java
 - Android SDK
 - Android Architecture Components (ViewModel and LiveData)
-- Retrofit/OkHttp for API communication
 - OpenWeather API
 - Gradle
 - Material Components
