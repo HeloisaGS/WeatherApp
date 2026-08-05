@@ -17,6 +17,8 @@ import com.example.findinglogs.model.util.Logger;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 
 public class MainViewModel extends AndroidViewModel {
 
@@ -45,16 +47,21 @@ public class MainViewModel extends AndroidViewModel {
     }
 
     private void fetchAllForecasts() {
+        handler.removeCallbacks(fetchRunnable);
         if (Logger.ISLOGABLE) Logger.d(TAG, "fetchAllForecasts()");
+
         HashMap<String, String> localizations = mRepository.getLocalizations();
+        Set<String> uniqueLocations = new HashSet<>(localizations.values());
+
         List<Weather> updatedList = new ArrayList<>();
 
-        for (String latlon : localizations.values()) {
+        for (String latlon : uniqueLocations) {
             mRepository.retrieveForecast(latlon, new WeatherCallback() {
                 @Override
                 public void onSuccess(Weather result) {
                     updatedList.add(result);
-                    if (updatedList.size() == localizations.size()) {
+
+                    if (updatedList.size() == uniqueLocations.size()) {
                         _weatherList.setValue(updatedList);
                         handler.postDelayed(fetchRunnable, FETCH_INTERVAL);
                     }
@@ -76,5 +83,9 @@ public class MainViewModel extends AndroidViewModel {
 
     public void retrieveForecast(String latLon, WeatherCallback callback) {
         mRepository.retrieveForecast(latLon, callback);
+    }
+
+    public void refreshForecasts() {
+        fetchAllForecasts();
     }
 }
