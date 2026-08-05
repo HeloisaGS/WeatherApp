@@ -47,6 +47,7 @@ public class MainViewModel extends AndroidViewModel {
     }
 
     private void fetchAllForecasts() {
+        handler.removeCallbacks(fetchRunnable);
         if (Logger.ISLOGABLE) Logger.d(TAG, "fetchAllForecasts()");
 
         HashMap<String, String> localizations = mRepository.getLocalizations();
